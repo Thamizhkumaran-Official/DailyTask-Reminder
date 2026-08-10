@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Reminder & Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-check-double"></i>
+                <span>TaskFlow</span>
+            </div>
+            
+            <div class="calendar-widget">
+                <div class="calendar-header">
+                    <button id="prev-month"><i class="fa-solid fa-chevron-left"></i></button>
+                    <h3 id="calendar-month-year">March 2026</h3>
+                    <button id="next-month"><i class="fa-solid fa-chevron-left fa-rotate-180"></i></button>
+                </div>
+                <div class="calendar-days-header">
+                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- Calendar days will be rendered here -->
+                </div>
+            </div>
+
+            <div class="categories">
+                <h3>Categories</h3>
+                <ul id="category-filter">
+                    <li class="active" data-category="All"><i class="fa-solid fa-layer-group"></i> All Tasks</li>
+                    <li data-category="Work"><i class="fa-solid fa-briefcase"></i> Work</li>
+                    <li data-category="Study"><i class="fa-solid fa-book"></i> Study</li>
+                    <li data-category="Personal"><i class="fa-solid fa-user"></i> Personal</li>
+                </ul>
+            </div>
+
+            <div class="theme-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="theme-switch">
+                    <span class="slider round">
+                        <i class="fa-solid fa-sun icon-sun"></i>
+                        <i class="fa-solid fa-moon icon-moon"></i>
+                    </span>
+                </label>
+                <span>Dark Mode</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="app-header">
+                <div class="header-info">
+                    <h1 id="current-date">Today's Tasks</h1>
+                    <p id="current-time">00:00:00</p>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>Daily Progress</span>
+                        <span id="progress-text">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="add-task-section card">
+                <form id="add-task-form">
+                    <div class="input-group main-input">
+                        <input type="text" id="task-title" placeholder="What needs to be done?" required>
+                    </div>
+                    <div class="form-options">
+                        <div class="input-group">
+                            <i class="fa-solid fa-tag"></i>
+                            <select id="task-category">
+                                <option value="Work">Work</option>
+                                <option value="Study">Study</option>
+                                <option value="Personal">Personal</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-flag"></i>
+                            <select id="task-priority">
+                                <option value="Low">Low Priority</option>
+                                <option value="Medium" selected>Medium Priority</option>
+                                <option value="High">High Priority</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-clock"></i>
+                            <input type="time" id="task-time" required>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fa-solid fa-plus"></i> Add
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="task-list-section">
+                <div class="list-header">
+                    <h2 id="list-title">All Tasks</h2>
+                    <span id="task-count" class="badge">0</span>
+                </div>
+                <div id="task-list" class="task-list">
+                    <!-- Tasks will be rendered here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content card">
+            <h2>Edit Task</h2>
+            <form id="edit-task-form">
+                <input type="hidden" id="edit-task-id">
+                <div class="input-group" style="padding: 0; background: transparent;">
+                    <label style="width: 100px;">Title</label>
+                    <input type="text" id="edit-task-title" style="flex:1; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-color); color: var(--text-main);" required>
+                </div>
+                <div class="form-options" style="margin-top: 16px;">
+                    <div class="input-group">
+                        <label style="margin-right: 8px;">Category</label>
+                        <select id="edit-task-category">
+                            <option value="Work">Work</option>
+                            <option value="Study">Study</option>
+                            <option value="Personal">Personal</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label style="margin-right: 8px;">Priority</label>
+                        <select id="edit-task-priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label style="margin-right: 8px;">Time</label>
+                        <input type="time" id="edit-task-time" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-edit" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
